@@ -1,0 +1,125 @@
+/* meaningless.industries: the headquarters. Warm graphite, bone and one brass plaque.
+   Dark only, like the family's other sites (Connor, 2026-12-06). No web fonts and no
+   third-party requests: Baskerville for the institution's voice, the system sans for reading. */
+:root {
+  color-scheme: dark;
+  --ground: #1c1b19;
+  --raised: #24221f;
+  --bone: #ebe7de;
+  --stone: #a29d92;
+  --rule: #3a3732;
+  --brass: #c9a66b;
+  --brass-hi: #e6cf9c;
+  --brass-lo: #8a6d3e;
+  --engrave: #2a2115;
+  --serif: Baskerville, "Baskerville Old Face", "Libre Baskerville", "Iowan Old Style", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--ground); color: var(--bone);
+  font: 17px/1.65 var(--sans);
+  display: flex; flex-direction: column; min-height: 100vh;
+}
+a { color: var(--brass); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--brass-hi); }
+:focus-visible { outline: 2px solid var(--brass-hi); outline-offset: 3px; border-radius: 2px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--raised); padding: 8px 12px; }
+.skip:focus { left: 16px; }
+
+header.site, main, footer.site { width: 100%; max-width: 760px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+header.site { padding-top: 28px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 28px; }
+.wordmark { font: 400 22px/1.2 var(--serif); color: var(--bone); text-decoration: none; letter-spacing: 0.01em; }
+.wordmark:hover { color: var(--brass-hi); }
+nav { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 15px; }
+nav a { color: var(--stone); text-decoration: none; }
+nav a:hover, nav a[aria-current="page"] { color: var(--bone); }
+nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--brass); }
+.home header.site { justify-content: flex-end; }
+
+main { flex: 1; padding-top: 56px; padding-bottom: 72px; }
+h1, h2 { font-family: var(--serif); font-weight: 400; line-height: 1.15; }
+h1 { font-size: clamp(38px, 7vw, 56px); margin: 0 0 18px; letter-spacing: -0.005em; }
+h2 { font-size: 27px; margin: 52px 0 12px; }
+p { margin: 0 0 14px; max-width: 64ch; }
+.lede { font: 400 clamp(21px, 2.6vw, 24px)/1.5 var(--serif); color: var(--bone); margin-bottom: 22px; }
+.dim { color: var(--stone); font-size: 15px; }
+.closing { font: italic 400 22px/1.5 var(--serif); color: var(--stone); margin-top: 56px; }
+blockquote { margin: 0; padding-left: 20px; border-left: 2px solid var(--brass-lo); font: 400 21px/1.5 var(--serif); max-width: 60ch; }
+
+/* The plaque: the one loud thing. A brass cornerstone, engraved, four screws. */
+.plaque {
+  position: relative; margin: 8px 0 52px; padding: 48px 44px 40px; text-align: center;
+  border-radius: 6px; color: var(--engrave);
+  background:
+    linear-gradient(100deg, transparent 30%, rgba(255,244,214,.35) 48%, transparent 62%) -160% 0 / 200% 100% no-repeat,
+    linear-gradient(170deg, var(--brass-hi) 0%, var(--brass) 38%, #b38e52 70%, var(--brass-lo) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,248,226,.6), inset 0 -2px 0 rgba(60,42,14,.45), inset 0 0 0 6px rgba(80,58,24,.18), 0 18px 40px rgba(0,0,0,.45);
+  animation: sheen 2.4s ease-out .3s 1 both;
+}
+.plaque::before, .plaque::after, .plaque-est::before, .plaque-est::after {
+  content: ""; position: absolute; width: 11px; height: 11px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f3e2b8, #9c7d46 60%, #5e4826);
+  box-shadow: inset 0 0 0 1px rgba(50,35,10,.5);
+}
+.plaque::before { top: 14px; left: 14px; }
+.plaque::after { top: 14px; right: 14px; }
+.plaque-est::before { bottom: 14px; left: 14px; }
+.plaque-est::after { bottom: 14px; right: 14px; }
+.plaque-name {
+  margin: 0; font: 400 clamp(25px, 5.4vw, 46px)/1.1 var(--serif); letter-spacing: 0.16em; text-transform: uppercase;
+  text-shadow: 0 1px 0 rgba(255,246,220,.55), 0 -1px 0 rgba(50,35,10,.35);
+}
+.plaque-est { margin: 14px auto 0; max-width: none; font: italic 400 19px/1.3 var(--serif); letter-spacing: 0.08em; text-shadow: 0 1px 0 rgba(255,246,220,.5); }
+.plaque-motto {
+  margin: 22px auto 0; max-width: none; padding-top: 18px; border-top: 1px solid rgba(60,42,14,.35);
+  font: 400 clamp(19px, 3vw, 24px)/1.3 var(--serif); text-shadow: 0 1px 0 rgba(255,246,220,.5);
+}
+@keyframes sheen { from { background-position: -160% 0, 0 0; } to { background-position: 260% 0, 0 0; } }
+@media (prefers-reduced-motion: reduce) { .plaque { animation: none; } }
+@media (max-width: 520px) { .plaque { padding: 40px 22px 34px; } .plaque-name { letter-spacing: 0.1em; } }
+
+/* Operations ledger: name, real status, one line of what it is. */
+.ledger { margin: 8px 0 0; border-top: 1px solid var(--rule); }
+.ledger > div { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.ledger dt { font: 400 21px/1.3 var(--serif); }
+.ledger dt a { color: var(--bone); text-decoration: none; }
+.ledger dt a:hover { color: var(--brass-hi); text-decoration: underline; }
+.ledger dd { margin: 0; }
+.ledger .what { grid-column: 1 / -1; color: var(--stone); font-size: 15px; }
+.status { font-size: 14px; color: var(--brass); }
+.status::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: currentColor; margin-right: 7px; vertical-align: 1px; }
+.status.quiet { color: var(--stone); }
+.status.quiet::before { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
+
+.findings { padding-left: 22px; }
+.findings li { margin: 4px 0; }
+.principles dt { font: 400 20px/1.35 var(--serif); margin-top: 18px; }
+.principles dd { margin: 2px 0 0; color: var(--stone); }
+
+.risks { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 6px; }
+.risks th, .risks td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule); }
+.risks thead th { color: var(--stone); font-weight: 400; }
+.risks tbody th { font: 400 17px/1.35 var(--serif); }
+.risks td:nth-child(2) { color: var(--brass); white-space: nowrap; }
+@media (max-width: 560px) { .risks thead { display: none; } .risks tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--rule); } .risks th, .risks td { display: block; border: 0; padding: 2px 0; } }
+
+.division { padding: 4px 0 8px; border-top: 1px solid var(--rule); margin-top: 36px; }
+.division h2 { margin: 26px 0 4px; }
+.division .motto { font: italic 400 19px/1.45 var(--serif); color: var(--stone); }
+
+.archive { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
+.archive li { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 18px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.archive .ref { color: var(--stone); font-size: 14px; font-variant-numeric: tabular-nums; }
+.archive .title { font: 400 19px/1.35 var(--serif); }
+@media (max-width: 560px) { .archive li { grid-template-columns: 1fr; } }
+.empty { color: var(--stone); }
+
+/* Something only Connor can fill in yet: visible, never hidden. */
+.todo { background: #3b3222; color: var(--brass-hi); border-radius: 4px; padding: 1px 6px; }
+
+footer.site { padding-top: 22px; padding-bottom: 40px; background: linear-gradient(var(--rule), var(--rule)) 20px 0 / calc(100% - 40px) 1px no-repeat; color: var(--stone); font-size: 14px; }
+footer.site p { margin: 0 0 6px; }
+footer.site a { margin-right: 16px; }
+footer.site .sign { font: italic 400 17px/1.4 var(--serif); color: var(--bone); margin-bottom: 10px; }
