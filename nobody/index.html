@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet Nobody · Meaningless Industries</title>
+<meta name="description" content="Nobody, Chief Nothing Officer of Meaningless Industries. Personnel ID 000000. Resides Nowhere.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#161614">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Black&display=swap">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
+<style>
+/* Meet Nobody (Connor, 2026-12-08): found only by sending Nobody into Nowhere three times. The
+   whole site, inverted: paper and ink trade places, so every band, rule and heading follows. */
+:root { --paper: #161614; --ink: #f5f3eb; color-scheme: dark; }
+/* The period of the headline is Nobody, in white, sitting on the baseline. */
+.meet h1 { font-size: clamp(2.4rem, 11.5vw, 13rem); line-height: .9; }
+.meet .period { display: inline-block; width: .56em; margin-left: .05em; vertical-align: baseline; }
+.meet .period.nobody svg { width: 100%; }
+.meet .named { white-space: nowrap; }
+/* His file line: three facts, each behind a small hollow square, wrapping on a phone. */
+.meet .file-line { display: flex; flex-wrap: wrap; gap: .4rem 1.75rem; font-weight: 600; font-size: clamp(1.05rem, 1.7vw, 1.3rem); letter-spacing: .01em; margin-top: clamp(1.5rem, 3vw, 2.5rem); max-width: none; }
+.meet .file-line span { white-space: nowrap; }
+.meet .file-line span::before { content: ""; display: inline-block; width: .6em; height: .6em; border: 2px solid currentColor; margin-right: .55em; vertical-align: -.02em; }
+
+/* Nowhere, and then a little space. */
+.nowhere { font-family: var(--display); font-size: clamp(3rem, 12vw, 11rem); letter-spacing: -.075em; line-height: .9; margin: 0 0 clamp(1.5rem, 4vw, 3rem); max-width: none; white-space: nowrap; cursor: default; }
+.nowhere .gap { display: inline-block; width: 0; transition: width .9s cubic-bezier(.2, .9, .2, 1); }
+.nowhere .h { display: inline-grid; }
+.nowhere .h > span { grid-area: 1 / 1; transition: opacity .35s .35s; }
+.nowhere .h .big { opacity: 0; }
+.nowhere.here .gap { width: .32em; }
+.nowhere.here .h .small { opacity: 0; }
+.nowhere.here .h .big { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .nowhere .gap, .nowhere .h > span { transition: none; } }
+
+.file { margin: 0; border-top: 1px solid; max-width: 52rem; }
+.file > div { display: grid; grid-template-columns: minmax(9rem, 14rem) 1fr; gap: .25rem 1.5rem; padding: .95rem 0; border-bottom: 1px solid; }
+.file dt { font-weight: 600; font-size: .95rem; opacity: .7; }
+.file dd { margin: 0; font-weight: 800; font-size: clamp(1.15rem, 2.2vw, 1.6rem); letter-spacing: -.03em; line-height: 1.2; }
+.file .mono { font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+@media (max-width: 40rem) { .file > div { grid-template-columns: 1fr; } }
+
+.isnot { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .6rem 2rem; max-width: 60rem; }
+.isnot li { font-weight: 800; font-size: clamp(1.3rem, 3vw, 2.2rem); letter-spacing: -.035em; text-decoration: line-through; text-decoration-thickness: .08em; }
+
+.states { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(12rem, 45%), 1fr)); gap: 0 2rem; max-width: 64rem; }
+.states li { counter-increment: s; padding: .7rem 0; border-top: 1px solid; font-weight: 600; display: flex; gap: .75rem; align-items: baseline; }
+.states li::before { content: counter(s, decimal-leading-zero); font-variant-numeric: tabular-nums; font-size: .85rem; opacity: .55; }
+.states li.seen { font-weight: 800; }
+.states li.seen::after { content: "photographed"; margin-left: auto; font-size: .8rem; font-weight: 600; opacity: .6; }
+
+.leave { margin-top: clamp(2rem, 5vw, 3.5rem); }
+</style>
+</head>
+<body id="top" class="meet" data-nobody-footer="off">
+<a class="skip" href="#content">Skip to content</a>
+<header class="site">
+  <a class="wordmark" href="../">Meaningless<br>Industries</a>
+  <nav aria-label="Main">
+    <a href="../about/">About</a>
+    <a href="../philosophy/">Philosophy</a>
+    <a href="../divisions/">Divisions</a>
+    <a href="../research/">Research</a>
+    <a href="../contact/">Contact</a>
+  </nav>
+</header>
+<main id="content">
+<section class="poster" aria-labelledby="meet">
+  <div class="mark" aria-hidden="true"></div>
+  <h1 id="meet">Meet <span class="named">Nobody<span class="period" data-nobody aria-label="Nobody"></span></span></h1>
+  <p class="file-line"><span>Chief Nothing Officer</span><span>Personnel ID 000000</span><span>Resides Nowhere</span></p>
+</section>
+
+<section class="band ink" aria-labelledby="found">
+  <div class="split">
+    <h2 id="found">You found<br>Nobody.</h2>
+    <p class="lede">Nobody is a small, dark, amorphous entity with two white eyes. Nobody says nothing, and says it through posture, timing and the occasional accessory. You may now go back to whatever you were doing. Nobody will not mind.</p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="where">
+  <h2 class="section-title" id="where">Where Nobody comes from</h2>
+  <p class="nowhere" id="nowhere" aria-label="Nowhere. Add a little space and it reads Now Here."><span aria-hidden="true">Now<span class="gap"></span><span class="h"><span class="small">h</span><span class="big">H</span></span>ere</span></p>
+  <p class="lede">Nobody was discovered emerging from Nowhere, formally described as a localized absence of something.</p>
+  <p>Nowhere is not a conventional hole. It has no measurable depth and no fixed destination, and it turns up in different places. Add a little space and Nowhere becomes Now Here. Nobody may be nowhere, now here, or inconveniently somewhere.</p>
+</section>
+
+<section class="band" aria-labelledby="file">
+  <h2 class="section-title" id="file">Personnel file</h2>
+  <dl class="file">
+    <div><dt>Name</dt><dd>Nobody</dd></div>
+    <div><dt>Title</dt><dd>Chief Nothing Officer</dd></div>
+    <div><dt>Personnel ID</dt><dd class="mono">000000</dd></div>
+    <div><dt>Residence</dt><dd>Nowhere</dd></div>
+    <div><dt>Reports to</dt><dd>Nobody</dd></div>
+    <div><dt>Physical form</dt><dd>None fixed. Every version is still Nobody.</dd></div>
+    <div><dt>Favorite food</dt><dd>Nothingburgers</dd></div>
+    <div><dt>Things to disclose</dt><dd>Nothing</dd></div>
+  </dl>
+</section>
+
+<section class="band ink" aria-labelledby="appointed">
+  <h2 class="section-title" id="appointed">The appointment</h2>
+  <p class="statement">After Meaningless Industries discovered nothing, the Department of Meaningless Research was hardly at work on a modern software problem: everybody else seemed determined to put somebody inside their software. Somebody to watch, listen, learn, remember and suggest.</p>
+  <p>We wanted the good part, a small presence in the software, without putting another agent into anyone's private life. So the department proposed putting Nobody there. Nobody had nothing to disclose, showed no interest in what people do, and was appointed immediately.</p>
+  <p class="closing">Other companies want to know everything about you. We'd rather know nothing.</p>
+</section>
+
+<section class="band" aria-labelledby="duties">
+  <h2 class="section-title" id="duties">Duties</h2>
+  <dl class="principles">
+    <div><dt>Know nothing unnecessary.</dt><dd>Nobody keeps nothing about you, because there is nothing Nobody needs.</dd></div>
+    <div><dt>Go nowhere uninvited.</dt><dd>Nobody stays in the corner of the page, in Nowhere, out of the way.</dd></div>
+    <div><dt>Keep out of people's business.</dt><dd>Nobody watches nothing, listens to nothing and remembers nothing.</dd></div>
+    <div><dt>Occasionally do something interesting.</dt><dd>Rarely. You have just seen one of the occasions.</dd></div>
+    <div><dt>Frequently do nothing at all.</dt><dd>The main duty, carried out with real dedication.</dd></div>
+  </dl>
+  <p class="note" style="margin-top:2rem">You can have something in your software without having somebody in your business.</p>
+</section>
+
+<section class="band" aria-labelledby="not">
+  <h2 class="section-title" id="not">Nobody is not</h2>
+  <ul class="isnot">
+    <li>a tutorial</li>
+    <li>an assistant</li>
+    <li>an advertisement</li>
+    <li>a notification</li>
+    <li>a productivity tool</li>
+    <li>a collectible</li>
+  </ul>
+</section>
+
+<section class="band" aria-labelledby="states">
+  <h2 class="section-title" id="states">Twenty states of Nobody</h2>
+  <p>Nobody has been seen in twenty states, always in this order. Only one has held still long enough to be photographed: Neutral, the one at the top of this page.</p>
+  <ol class="states">
+    <li>Nowhere</li><li>Peeking</li><li class="seen">Neutral</li><li>Alert</li><li>Curious</li>
+    <li>Bored</li><li>Sleeping</li><li>Excited</li><li>Affectionate</li><li>Delighted</li>
+    <li>Intellectual</li><li>Investigating</li><li>Mischievous</li><li>Startled</li><li>Hiding</li>
+    <li>Upside down</li><li>Confused</li><li>Coffee break</li><li>Celebrating</li><li>Playful</li>
+  </ol>
+</section>
+
+<section class="band ink" aria-labelledby="leave">
+  <h2 id="leave">Nobody will<br>remember this.</h2>
+  <p class="leave"><a class="go" href="../">Back to somewhere</a></p>
+</section>
+</main>
+<footer class="site">
+  <p>© 2026 Meaningless Industries, LLC. Hard at work. Hardly necessary.</p>
+  <p class="links"><a href="../legal/">Legal</a> <a href="https://meaningless.software/">Meaningless Software</a> <a href="#top">Back to top</a></p>
+</footer>
+<script>
+// Nowhere opens into Now Here once it's on screen; a click closes and opens it again.
+(() => {
+  const el = document.getElementById('nowhere');
+  if (!el) return;
+  const io = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { setTimeout(() => el.classList.add('here'), 500); io.disconnect(); }
+  }, { threshold: 0.6 });
+  io.observe(el);
+  el.addEventListener('click', () => el.classList.toggle('here'));
+})();
+</script>
+<script src="../nobody.js" defer></script>
+<script src="../no-orphans.js" defer></script>
+</body>
+</html>
