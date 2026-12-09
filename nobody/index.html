@@ -85,7 +85,7 @@
 </section>
 
 <section class="band" aria-labelledby="where">
-  <h2 class="section-title" id="where">Where Nobody comes from</h2>
+  <h2 class="section-title" id="where">Where is Nobody?</h2>
   <p class="nowhere" id="nowhere" aria-label="Nowhere. Add a little space and it reads Now Here."><span aria-hidden="true">Now<span class="gap"></span><span class="h"><span class="small">h</span><span class="big">H</span></span>ere</span></p>
   <p class="lede">Nobody was discovered emerging from Nowhere, formally described as a localized absence of something.</p>
   <p>Nowhere is not a conventional hole. It has no measurable depth and no fixed destination, and it turns up in different places. Add a little space and Nowhere becomes Now Here. Nobody may be nowhere, now here, or inconveniently somewhere.</p>
@@ -157,12 +157,17 @@
   <p class="links"><a href="../legal/">Legal</a> <a href="https://meaningless.software/">Meaningless Software</a> <a href="#top">Back to top</a></p>
 </footer>
 <script>
-// Nowhere opens into Now Here once it's on screen; a click closes and opens it again.
+// Nowhere opens into Now Here once it has been on screen long enough to read and sit with (Connor, 2026-12-09:
+// "time to read it and then sit with it for a couple seconds"); scrolled away first, the wait starts over.
+// A click closes and opens it again.
 (() => {
   const el = document.getElementById('nowhere');
   if (!el) return;
+  const HOLD = 4500;
+  let wait = 0;
   const io = new IntersectionObserver(([e]) => {
-    if (e.isIntersecting) { setTimeout(() => el.classList.add('here'), 500); io.disconnect(); }
+    clearTimeout(wait);
+    if (e.isIntersecting) wait = setTimeout(() => { el.classList.add('here'); io.disconnect(); }, HOLD);
   }, { threshold: 0.6 });
   io.observe(el);
   el.addEventListener('click', () => el.classList.toggle('here'));
