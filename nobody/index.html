@@ -31,13 +31,16 @@
 /* Nowhere, and then a little space. */
 .nowhere { font-family: var(--display); font-size: clamp(3rem, 12vw, 11rem); letter-spacing: -.075em; line-height: .9; margin: 0 0 clamp(1.5rem, 4vw, 3rem); max-width: none; white-space: nowrap; cursor: default; }
 .nowhere .gap { display: inline-block; width: 0; transition: width .9s cubic-bezier(.2, .9, .2, 1); }
-.nowhere .h { display: inline-grid; }
-.nowhere .h > span { grid-area: 1 / 1; transition: opacity .35s .35s; }
+/* The h's box is as wide as the letter showing (2026-12-11: sized to the capital, it left a space after the
+   lowercase h, "Nowh ere"); the script measures both in em, and the box grows with the gap. */
+.nowhere .h { display: inline-grid; width: var(--h-small, auto); transition: width .9s cubic-bezier(.2, .9, .2, 1); }
+.nowhere .h > span { grid-area: 1 / 1; justify-self: start; transition: opacity .35s .35s; }
+.nowhere.here .h { width: var(--h-big, auto); }
 .nowhere .h .big { opacity: 0; }
 .nowhere.here .gap { width: .32em; }
 .nowhere.here .h .small { opacity: 0; }
 .nowhere.here .h .big { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .nowhere .gap, .nowhere .h > span { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .nowhere .gap, .nowhere .h, .nowhere .h > span { transition: none; } }
 
 .file { margin: 0; border-top: 1px solid; max-width: 52rem; }
 .file > div { display: grid; grid-template-columns: minmax(9rem, 14rem) 1fr; gap: .25rem 1.5rem; padding: .95rem 0; border-bottom: 1px solid; }
@@ -67,6 +70,7 @@
     <a href="../philosophy/">Philosophy</a>
     <a href="../divisions/">Divisions</a>
     <a href="../research/">Research</a>
+    <a href="../archives/">Archives</a>
     <a href="../ideas/">Ideas</a>
     <a href="../contact/">Contact</a>
   </nav>
@@ -156,7 +160,7 @@
 </main>
 <footer class="site">
   <p>© 2026 Meaningless Industries, LLC. Hard at work. Hardly necessary.</p>
-  <p class="links"><a href="../legal/">Legal</a> <a href="https://meaningless.software/">Meaningless Software</a> <a href="#top">Back to top</a></p>
+  <p class="links"><a href="../legal/">Legal</a> <a href="../support/">Support</a> <a href="../directory/">Directory</a> <a href="../standards/">Standard</a> <a href="https://meaningless.software/">Meaningless Software</a> <a href="#top">Back to top</a></p>
 </footer>
 <script>
 // Nowhere opens into Now Here once it has been on screen long enough to read and sit with (Connor, 2026-12-09:
@@ -165,6 +169,13 @@
 (() => {
   const el = document.getElementById('nowhere');
   if (!el) return;
+  const h = el.querySelector('.h');
+  const fit = () => {
+    const fs = parseFloat(getComputedStyle(el).fontSize);
+    for (const k of ['small', 'big']) h.style.setProperty('--h-' + k, h.querySelector('.' + k).getBoundingClientRect().width / fs + 'em');
+  };
+  fit();
+  if (document.fonts) document.fonts.ready.then(fit);
   const HOLD = 4500;
   let wait = 0;
   const io = new IntersectionObserver(([e]) => {
