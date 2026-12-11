@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record 000009: Arguments Lost in the Sandbox</title>
+<meta name="description" content="A sandboxed Mac app that restarts itself loses what it tells its new copy.">
+<link rel="canonical" href="https://meaningless.industries/archives/000009/">
+<meta name="theme-color" content="#f5f3eb">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Black&display=swap">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2">
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to content</a>
+<header class="site">
+  <a class="wordmark" href="../../">Meaningless<br>Industries</a>
+  <nav aria-label="Main">
+    <a href="../../about/">About</a>
+    <a href="../../philosophy/">Philosophy</a>
+    <a href="../../divisions/">Divisions</a>
+    <a href="../../research/">Research</a>
+    <a href="../../archives/" aria-current="page">Archives</a>
+    <a href="../../ideas/">Ideas</a>
+    <a href="../../contact/">Contact</a>
+  </nav>
+</header>
+<main id="content">
+<section class="band record">
+  <p class="eyebrow"><a href="../">Meaningless Archives</a> · Record 000009</p>
+  <h1>Arguments Lost in the Sandbox</h1>
+  <dl class="ledger meta">
+    <div><dt>Status</dt><dd class="what">Resolved</dd></div>
+    <div><dt>Department</dt><dd class="what">Office of Practical Applications</dd></div>
+    <div><dt>Category</dt><dd class="what">Software finding</dd></div>
+    <div><dt>Classification</dt><dd class="what">Fact</dd></div>
+    <div><dt>Published</dt><dd class="what">9 December 2026</dd></div>
+  </dl>
+  <p>Finding: a sandboxed Mac app that relaunches itself through NSWorkspace loses its launch arguments; macOS drops them. The new copy couldn&#x27;t tell which old copy to wait for.</p>
+  <p>Fix: the old copy writes its process number and the time into the settings both copies share, and the new copy waits for that process alone. An ordinary launch never waits.</p>
+  <p><a class="go" href="../">All records</a></p>
+</section>
+</main>
+<footer class="site">
+  <p>© 2026 Meaningless Industries, LLC. Hard at work. Hardly necessary.</p>
+  <p class="links"><a href="../../legal/">Legal</a> <a href="../../support/">Support</a> <a href="../../directory/">Directory</a> <a href="../../standards/">Standard</a> <a href="https://meaningless.software/">Meaningless Software</a> <a href="#top">Back to top</a></p>
+</footer>
+<script src="../../nobody.js" defer></script>
+<script src="../../talk.js" defer></script>
+<script src="../../no-orphans.js" defer></script>
+</body>
+</html>
