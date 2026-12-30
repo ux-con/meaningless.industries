@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Black&display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="hero.css">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png?v=2" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
@@ -30,9 +31,38 @@
   </nav>
 </header>
 <main id="content">
-<section class="poster" aria-labelledby="motto">
-  <div class="mark" aria-hidden="true"></div>
-  <h1 id="motto">Making nothing<br>matter.</h1>
+<section class="hero" data-show="all" aria-labelledby="motto">
+  <div class="words">
+    <h1 id="motto">nothing<span class="semi">;</span><br>matters.</h1>
+    <div>
+      <div class="says">
+      <div class="say on" data-app="all" data-name="All nine apps"><h2><a href="https://nowhere.meaningless.software/">Nowhere</a></h2><p>All nine apps for your Mac, in one purchase. $29.99.</p></div>
+      <div class="say" data-app="mesh" data-name="Mesh"><h2><a href="https://mesh.meaningless.software/">Mesh</a></h2><p>A living dot matrix on your desktop.</p></div>
+      <div class="say" data-app="flux" data-name="Flux"><h2><a href="https://flux.meaningless.software/">Flux</a></h2><p>Smoke that follows your cursor.</p></div>
+      <div class="say" data-app="inlay" data-name="Inlay"><h2><a href="https://inlay.meaningless.software/">Inlay</a></h2><p>Windows that tile themselves, in a layout you draw.</p></div>
+      <div class="say" data-app="vibecheck" data-name="Vibe Check"><h2><a href="https://vibecheck.meaningless.software/">Vibe Check</a></h2><p>Check in with yourself through the day.</p></div>
+      <div class="say" data-app="loom" data-name="Loom"><h2><a href="https://loom.meaningless.software/">Loom</a></h2><p>Your desktop, in real depth. Lean, and see around things.</p></div>
+      <div class="say" data-app="flick" data-name="Flick"><h2><a href="https://flick.meaningless.software/">Flick</a></h2><p>Windows with weight. Throw one and it glides.</p></div>
+      <div class="say" data-app="pointless" data-name="Pointless"><h2>Pointless</h2><p>Custom pointers, with trails, click effects and a magnifier.</p></div>
+      <div class="say" data-app="tether" data-name="Tether"><h2>Tether</h2><p>The terminal that knows when Claude needs you.</p></div>
+      <div class="say" data-app="keyhole" data-name="Keyhole"><h2><a href="https://keyhole.meaningless.software/">Keyhole</a></h2><p>Your workplace VPN, one click from the menu bar. Free.</p></div>
+      </div>
+      <div class="steps" role="group" aria-label="Choose an app" hidden></div>
+    </div>
+  </div>
+  <div class="mark window" aria-hidden="true">
+    <div class="tiles">
+      <img data-app="mesh" style="--x:0;--y:0" src="img/paper/mesh.svg" alt="" width="512" height="512">
+      <img data-app="flux" style="--x:1;--y:0" src="img/paper/flux.svg" alt="" width="512" height="512">
+      <img data-app="inlay" style="--x:2;--y:0" src="img/paper/inlay.svg" alt="" width="512" height="512">
+      <img data-app="vibecheck" style="--x:0;--y:1" src="img/paper/vibecheck.svg" alt="" width="512" height="512">
+      <img data-app="loom" style="--x:1;--y:1" src="img/paper/loom.svg" alt="" width="512" height="512">
+      <img data-app="flick" style="--x:2;--y:1" src="img/paper/flick.svg" alt="" width="512" height="512">
+      <img data-app="pointless" style="--x:0;--y:2" src="img/paper/pointless.svg" alt="" width="512" height="512">
+      <img data-app="tether" style="--x:1;--y:2" src="img/paper/tether.svg" alt="" width="512" height="512">
+      <img data-app="keyhole" style="--x:2;--y:2" src="img/paper/keyhole.svg" alt="" width="512" height="512">
+    </div>
+  </div>
 </section>
 
 <section class="band ink split">
@@ -77,6 +107,7 @@
   <p>© 2026 Meaningless Industries, LLC. Hard at work. Hardly necessary.</p>
   <p class="links"><a href="legal/">Legal</a> <a href="support/">Support</a> <a href="directory/">Directory</a> <a href="standards/">Standard</a> <a href="https://meaningless.software/">Meaningless Software</a> <a href="#top">Back to top</a></p>
 </footer>
+<script src="hero.js" defer></script>
 <script src="nobody.js" defer></script>
 <script src="talk.js" defer></script>
 <script src="no-orphans.js" defer></script>

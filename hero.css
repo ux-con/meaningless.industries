@@ -1,0 +1,57 @@
+/* The home page's hero: the motto, and the mark as a window the nine apps take turns in. Its own file, because
+   style.css is copied to every app's site. All nine tiles are always there: in the grid each sits in its cell, and an
+   app's turn grows its tile out of that cell to fill the square, so the grid and the icons are one picture. */
+.hero {
+  --red: #e0301e;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.75rem, 4vw, 4rem); align-items: end;
+  padding: clamp(1.5rem, 4vw, 3.5rem) var(--margin) clamp(2.5rem, 5vw, 4.5rem);
+}
+.hero h1 { font-size: clamp(3.4rem, 17.5vw, 9rem); line-height: .9; }
+.hero .semi { color: var(--red); margin-left: .045em; }
+.hero .window {
+  position: relative; width: 100%; max-width: 30rem; margin: 0; aspect-ratio: 1;
+  border: 0; padding: 12%; background: linear-gradient(var(--paper), var(--paper)) content-box, var(--ink);
+}
+.hero .tiles { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.hero .tiles img {
+  position: absolute; left: calc(var(--x) * 100% / 3); top: calc(var(--y) * 100% / 3); width: 33.3334%; height: 33.3334%;
+  transform-origin: calc(var(--x) * 50%) calc(var(--y) * 50%);
+  transition: transform .7s cubic-bezier(.3, .9, .25, 1), opacity .35s ease;
+}
+/* One app: its tile grows from its own cell until it fills the window; the others step aside. */
+.hero[data-show]:not([data-show="all"]) .tiles img { opacity: 0; }
+.hero .tiles img.on { transform: scale(3); opacity: 1 !important; z-index: 1; }
+
+/* Every line of text keeps its room, so the page never moves as they change. */
+.hero .says { display: grid; margin-top: clamp(1.5rem, 3vw, 2.75rem); }
+.hero .say { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s; }
+.hero .say.on { opacity: 1; visibility: visible; transition: opacity .4s ease .15s; }
+.hero .say h2 { font-size: clamp(1.5rem, 2.6vw, 2.2rem); letter-spacing: -.045em; line-height: 1.05; }
+.hero .say p { margin: .5rem 0 0; font-size: clamp(1.1rem, 1.6vw, 1.35rem); line-height: 1.4; max-width: 30ch; }
+
+.hero .steps { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem; margin: 1.25rem 0 0 -.4rem; }
+.hero .steps button { appearance: none; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; padding: 0; }
+.hero .steps button:focus-visible { outline-offset: -1px; }
+.hero .step { width: 1.75rem; height: 1.75rem; display: grid; place-items: center; }
+.hero .step::before { content: ""; width: .7rem; height: .7rem; border: 2px solid; }
+.hero .step[aria-pressed="true"]::before { background: currentColor; }
+.hero .step:hover::before { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px currentColor; }
+.hero .steps .pause { font-weight: 600; margin-left: .75rem; padding: .3rem .5rem; min-width: 4.2rem; text-align: left; text-decoration: underline; text-underline-offset: .22em; }
+
+/* Narrow: the motto, the window, then its words right under it, with the squares and Pause on one line. */
+@media (max-width: 59.99rem) {
+  .hero .words { display: contents; }
+  .hero .words > div { order: 2; }
+  .hero .says { margin-top: 0; }
+  .hero .step { width: 1.6rem; }
+  .hero .steps { gap: 0; flex-wrap: nowrap; }
+  .hero .steps .pause { margin-left: .4rem; }
+}
+@media (max-width: 23rem) { .hero .steps { flex-wrap: wrap; } .hero .steps .pause { margin-left: 0; } }
+@media (min-width: 60rem) {
+  .hero { grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; }
+  .hero .words { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+  .hero h1 { font-size: clamp(5rem, min(9.6vw, 17vh), 11rem); }
+  .hero .window { max-width: none; width: min(39vw, calc(100vh - 13rem), 42rem); min-width: 24rem; }
+}
+@media (prefers-reduced-motion: reduce) { .hero .tiles img, .hero .say, .hero .say.on { transition: none; } }
